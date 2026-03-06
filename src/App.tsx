@@ -1,0 +1,45 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AppLayout from "@/components/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import CalendarPage from "./pages/CalendarPage";
+import Activities from "./pages/Activities";
+import Finance from "./pages/Finance";
+import Notes from "./pages/Notes";
+import Album from "./pages/Album";
+import Content from "./pages/Content";
+import Contracts from "./pages/Contracts";
+import NotFound from "./pages/NotFound";
+
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <AppLayout>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/activities" element={<Activities />} />
+            <Route path="/finance" element={<Finance />} />
+            <Route path="/notes" element={<Notes />} />
+            <Route path="/album" element={<Album />} />
+            <Route path="/content" element={<Content />} />
+            <Route path="/contracts" element={<Contracts />} />
+            <Route path="*" element={<NotFound />} />
+            
+          </Routes>
+        </AppLayout>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
